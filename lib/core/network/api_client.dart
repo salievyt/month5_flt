@@ -6,10 +6,10 @@ class ApiClient {
   final SecureStorage secureStorage;
   ApiClient(this.secureStorage){
     dio = Dio(BaseOptions(
-      baseUrl: '',
-      connectTimeout: const Duration(seconds: 3),
-      receiveTimeout: const Duration(seconds: 3),
-      headers: {'Content_Type': 'application/json'}
+      baseUrl: 'https://fakestoreapi.com',
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 10),
+      headers: {'Content-Type': 'application/json'}
     ));
 
     dio.interceptors.addAll([

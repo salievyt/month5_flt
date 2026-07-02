@@ -1,14 +1,12 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class SecureStorage{
-  final _storage = const FlutterSecureStorage ();
+  final _storage = const FlutterSecureStorage();
 
     static const _tokenKey = 'auth_token';
     
-    Future<void> saveToken(String token){
-      _storage.write(key: _tokenKey, value: token);
-
-      return saveToken(token);
+    Future<void> saveToken(String token) async {
+      await _storage.write(key: _tokenKey, value: token);
     }
 
     Future<String?> getToken() => 
@@ -16,7 +14,7 @@ class SecureStorage{
   
     Future<bool> get isLoggedIn async{
       final token = await getToken();
-      return token != null && token.isEmpty;
+      return token != null && token.isNotEmpty;
     }
 
     Future<void> clearAll() => _storage.deleteAll();

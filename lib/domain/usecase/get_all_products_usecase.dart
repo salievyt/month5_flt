@@ -14,9 +14,9 @@ class GetAllProductsUsecase {
 
 }
 
-class GetAllDetailProductsUsecace{
+class GetAllDetailProductsUsecase{
   final ProductDetailRepo rep;
-  GetAllDetailProductsUsecace(this.rep);
+  GetAllDetailProductsUsecase(this.rep);
 
   Future<Either<Failure, List<ProductDetailEntity>>> call(int id){
     return rep.getAllDetailProducts(id);

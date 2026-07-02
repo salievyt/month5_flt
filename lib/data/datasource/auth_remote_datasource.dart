@@ -15,7 +15,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     required String password,
   }) async {
     final responce = await dio.post(
-      'auth/login',
+      '/auth/login',
       data: {
         'username': username,
         'password': password,

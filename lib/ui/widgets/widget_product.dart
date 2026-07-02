@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lesson1_5/domain/entity/product_entity.dart';
-import 'package:lesson1_5/ui/pages/detail_page_products.dart';
 
 class WidgetProduct extends StatelessWidget {
   final ProductEntity product;
@@ -8,24 +8,27 @@ class WidgetProduct extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  GestureDetector(
+    return GestureDetector(
       onTap: () {
-        Navigator.push(context,
-        MaterialPageRoute(builder: (_)=> DetailPageProducts(productId: product.id))
-         );
+        context.go('/product/${product.id}');
       },
-        child:  Card(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
                 child: Image.network(
-                product.image,
-                width: double.infinity,
-                fit: BoxFit.contain,
-              )
+                  product.image,
+                  width: double.infinity,
+                  fit: BoxFit.contain,
+                ),
               ),
-              Padding(padding: EdgeInsets.all(9),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(9),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -33,21 +36,24 @@ class WidgetProduct extends StatelessWidget {
                     product.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 12),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '\$${product.price.toStringAsFixed(2)}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.green,
+                      fontSize: 14,
                     ),
-                    SizedBox(height: 4,),
-                    Text(
-                      '\$${product.price.toStringAsFixed(2)}',
-                      style: TextStyle(fontWeight: FontWeight.bold,
-                      color: Colors.green
-                      ),
-                      
-                    )
+                  ),
                 ],
-              ),)
-            ],
-          ),
-        )           
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

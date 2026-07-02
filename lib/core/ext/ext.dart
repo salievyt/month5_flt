@@ -1,7 +1,6 @@
-extension doubleExtension on double{
+extension DoubleExtension on double{
   String get asCurrency => '\$$this';
 }
-
 
 extension StringExtension on String{
   bool isValidEmail(){

@@ -11,4 +11,35 @@ class CartBloc extends Bloc<CartEvent, CartState>{
     on<RemoveCartEvent>(_onRemove);
     on<ClearCartEvent>(_onClear);
   }
+
+  void _onAdd(AddCartEvent event, Emitter<CartState> emit) {
+    final index = _items.indexWhere((item) => item.product.id == event.product.id);
+    if (index >= 0) {
+      _items[index] = _items[index].copyWith(quantity: _items[index].quantity + 1);
+    } else {
+      _items.add(CartItemEntity(product: event.product, quantity: 1));
+    }
+    emit(CartUpdated(List.from(_items)));
+  }
+
+  void _onRemove(RemoveCartEvent event, Emitter<CartState> emit) {
+    final index = _items.indexWhere((item) => item.product.id == event.productId);
+    if (index >= 0) {
+      if (_items[index].quantity > 1) {
+        _items[index] = _items[index].copyWith(quantity: _items[index].quantity - 1);
+      } else {
+        _items.removeAt(index);
+      }
+    }
+    if (_items.isEmpty) {
+      emit(CartInitial());
+    } else {
+      emit(CartUpdated(List.from(_items)));
+    }
+  }
+
+  void _onClear(ClearCartEvent event, Emitter<CartState> emit) {
+    _items.clear();
+    emit(CartInitial());
+  }
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lesson1_5/core/storage/secure_storage.dart';
+import 'package:lesson1_5/di/injection_container.dart';
 import 'package:lesson1_5/ui/pages/cart_page.dart';
 import 'package:lesson1_5/ui/pages/products_page.dart';
 
@@ -12,21 +14,48 @@ class MainPage extends StatefulWidget {
 
 class _MainPageState extends State<MainPage> {
   int _currentIndex = 0;
-  final List<Widget> _pages = [
-    ProductsPage(),
-    CartPage(),
-  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _checkAuth();
+  }
+
+  Future<void> _checkAuth() async {
+    final isLoggedIn = await sl<SecureStorage>().isLoggedIn;
+    if (mounted && !isLoggedIn) {
+      context.go('/login');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final pages = [
+      const ProductsPage(),
+      const CartPage(),
+    ];
+
     return Scaffold(
-      body: _pages[_currentIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: (index) => setState(() => _currentIndex = index),
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.store), label: 'Магазин'),
-          BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label: 'Корзина')
-        ]),
+      body: IndexedStack(
+        index: _currentIndex,
+        children: pages,
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _currentIndex,
+        onDestinationSelected: (index) => setState(() => _currentIndex = index),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.store_outlined),
+            selectedIcon: Icon(Icons.store),
+            label: 'Магазин',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.shopping_cart_outlined),
+            selectedIcon: Icon(Icons.shopping_cart),
+            label: 'Корзина',
+          ),
+        ],
+      ),
     );
   }
 }

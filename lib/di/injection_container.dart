@@ -12,43 +12,44 @@ import 'package:lesson1_5/domain/entity/auth_repository.dart';
 import 'package:lesson1_5/domain/repo/product_repo.dart';
 import 'package:lesson1_5/domain/usecase/get_all_products_usecase.dart';
 import 'package:lesson1_5/domain/usecase/login_usecase.dart';
+import 'package:lesson1_5/domain/usecase/logout_usecase.dart';
+import 'package:lesson1_5/ui/bloc/cart/cart_bloc.dart';
 import 'package:lesson1_5/ui/bloc/detail/detail_product_bloc.dart';
 import 'package:lesson1_5/ui/bloc/product/product_bloc.dart';
 
 final sl = GetIt.instance;
 
 void init() {
-  sl.registerFactory(() => ProductBloc(sl()));
 
+  sl.registerFactory(() => ProductBloc(sl()));
   sl.registerFactory(() => DetailProductBloc(sl()));
+  sl.registerLazySingleton(() => CartBloc());
 
   sl.registerLazySingleton(() => GetAllProductsUsecase(sl()));
-  sl.resetLazySingleton(instance: () => LoginUsecase(sl()));
+  sl.registerLazySingleton(() => GetAllDetailProductsUsecase(sl()));
+  sl.registerLazySingleton(() => LoginUsecase(sl()));
+  sl.registerLazySingleton(() => LogoutUsecase(sl()));
 
   sl.registerLazySingleton<ProductRepo>(() => ProductRepositoryImpl(sl()));
+  sl.registerLazySingleton<ProductDetailRepo>(
+    () => DetailProductRepository(sl()),
+  );
   sl.registerLazySingleton<AuthRepository>(
     () => AuthRepositoryImpl(secureStorage: sl(), remoteDatasource: sl()),
   );
 
-  sl.registerLazySingleton(() => ApiClient(sl()));
+
+  sl.registerLazySingleton(() => Dio());
   sl.registerLazySingleton(() => SecureStorage());
+  sl.registerLazySingleton(() => ApiClient(sl()));
+
 
   sl.registerLazySingleton<ProductRemoteDatasource>(
     () => ProductRemoteDatasourceImpl(sl<ApiClient>().dio),
   );
-
-  sl.registerLazySingleton(() => Dio());
-
-  sl.registerLazySingleton(() => GetAllDetailProductsUsecace(sl()));
-
-  sl.registerLazySingleton<ProductDetailRepo>(
-    () => DetailProductRepository(sl()),
-  );
-
   sl.registerLazySingleton<ProductDetailRemoteDatasource>(
     () => ProductDetailRemoteDatasourceImpl(sl<ApiClient>().dio),
   );
-
   sl.registerLazySingleton<AuthRemoteDatasource>(
     () => AuthRemoteDatasourceImpl(sl<ApiClient>().dio),
   );

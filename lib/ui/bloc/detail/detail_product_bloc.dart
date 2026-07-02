@@ -6,9 +6,9 @@ import 'package:lesson1_5/ui/bloc/detail/detail_product_event.dart';
 import 'package:lesson1_5/ui/bloc/detail/detail_state_product.dart';
 
 class DetailProductBloc extends BaseBloc<DetailProductEvent, List<ProductDetailEntity>>{
-  final GetAllDetailProductsUsecace getAllDetailProductsUsecace;
+  final GetAllDetailProductsUsecase getAllDetailProductsUsecase;
 
-  DetailProductBloc(this.getAllDetailProductsUsecace){
+  DetailProductBloc(this.getAllDetailProductsUsecase){
     on<LoadDetailProduct>(_onDetlLoad);
     on<RefreshDetailProduct>(_onDetRefresh);
   }
@@ -17,13 +17,13 @@ class DetailProductBloc extends BaseBloc<DetailProductEvent, List<ProductDetailE
     LoadDetailProduct event,
     Emitter <DetailProductState> emit 
   )async{
-    await fetchData(useCase: ()=> getAllDetailProductsUsecace(event.productId), emit: emit);
+    await fetchData(useCase: ()=> getAllDetailProductsUsecase.call(event.productId), emit: emit);
   }
 
   Future<void> _onDetRefresh(
     RefreshDetailProduct  event,
     Emitter<DetailProductState> emit
   )async{
-    await fetchData(useCase: ()=> getAllDetailProductsUsecace(event.productId), emit: emit);
+    await fetchData(useCase: ()=> getAllDetailProductsUsecase.call(event.productId), emit: emit);
   }
 }
